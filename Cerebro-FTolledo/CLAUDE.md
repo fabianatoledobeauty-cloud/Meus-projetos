@@ -45,3 +45,7 @@ Meus métodos e técnicas:
 - Nomes de arquivo: `AAAA-MM-DD Titulo curto.md` para conteúdos e diário; título simples para capítulos e metodologia.
 - Use links do Obsidian `[[Nome da nota]]` para conectar ideias entre si.
 - Antes de entregar qualquer texto, revise: tem travessão? Tem emoji demais? Escreveu "Nanoblading" certinho? Apareceu "brec"? O tom está humano?
+
+## Instagram 1 Milhão
+
+Para análise do Instagram, crescimento, posicionamento, carreira internacional e roteiros de Reels, use a skill `instagram-1milhao` (em `.claude/skills/`). Digite `/instagram-1milhao` ou "analisa meu Instagram". Os planos e relatórios ficam em `05-Mentorias-e-Projetos/Instagram 1 Milhao/`.
