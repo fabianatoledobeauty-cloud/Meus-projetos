@@ -51,6 +51,7 @@
       textos: d.textos || {},
       fotos: d.fotos || {},
       logo: d.logo || '',
+      selo: d.selo || '',
     };
   }
 
@@ -92,13 +93,13 @@
       </div>`;
     if (d.estilo === 'classico') {
       capa = `
-        <div class="capa-fundo veludo">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}${A.luzes({ n: 26, seed: 5 })}</div>
-        ${natal ? `<div class="capa-ramo r1">${A.ramo({ w: 260, seed: 11, rot: 160 })}</div><div class="capa-ramo r2">${A.ramo({ w: 230, seed: 4, rot: -20 })}</div>` : ''}
+        <div class="capa-fundo foto-veludo">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}<img class="capa-luzes" src="${FOTO}luzes.webp" alt=""></div>
+        ${natal ? `<img class="abeto a1" src="${FOTO}abeto.webp" alt=""><img class="abeto a2" src="${FOTO}abeto.webp" alt="">` : ''}
         <div class="envelope">
-          <div class="env-carta renda">${capaTexto}</div>
+          <div class="env-carta"><div class="env-miolo">${capaTexto}</div></div>
           <div class="env-aba esq"><i></i></div><div class="env-aba dir"><i></i></div><div class="env-aba baixo"><i></i></div>
           <div class="env-fita"></div>
-          <div class="env-selo">${A.selo({ emblema: natal ? 'arvore' : 'letra', letra: inicial, w: 104 })}</div>
+          <div class="env-selo">${seloFoto(d, 112)}</div>
         </div>`;
     } else if (d.estilo === 'romantico') {
       capa = `
@@ -206,7 +207,7 @@
 
         ${sec('boas-vindas', `
           <div class="cartao renda">
-            ${natal && d.estilo !== 'minimalista' ? `<div class="cartao-laco">${lacoTema(d.estilo, 150)}</div>` : ''}
+            ${d.estilo === 'classico' ? `<div class="cartao-selo">${seloFoto(d, 92)}</div>` : (natal && d.estilo !== 'minimalista' ? `<div class="cartao-laco">${lacoTema(d.estilo, 150)}</div>` : '')}
             ${assinatura}
             ${titulo('bv', 'Boas', 'vindas', { cls: 'tit-grande' })}
             ${T('bv.sub', 'Que alegria ter você aqui!', 'p', 'frase')}
@@ -299,7 +300,7 @@
             </div>
             ${T('fim.ate', 'Até o nosso próximo encontro!', 'p', 'frase')}
             ${assinatura}
-            <div class="final-selo">${A.selo({ emblema: natal ? 'arvore' : 'letra', letra: inicial, w: 76, ouro: d.estilo !== 'romantico' })}</div>
+            <div class="final-selo">${d.estilo === 'classico' ? seloFoto(d, 96) : A.selo({ emblema: natal ? 'arvore' : 'letra', letra: inicial, w: 76, ouro: d.estilo !== 'romantico' })}</div>
           </div>`)}
 
         <footer class="rodape">
@@ -313,6 +314,13 @@
         </div>
         <div class="toast" role="status"></div>
       </div>`;
+  }
+
+  const FOTO = '/assets/foto/';
+  function seloFoto(d, w, cor = 'ouro') {
+    if (d.selo === 'tf') return `<img class="selo-foto" src="${FOTO}selo-${cor}.webp" width="${w}" height="${w}" alt="">`;
+    const ini = (d.nome.trim()[0] || 'A').toUpperCase();
+    return `<span class="selo-foto selo-ini selo-${cor}" style="width:${w}px;height:${w}px"><img src="${FOTO}selo-${cor}-liso.webp" alt=""><b style="font-size:${Math.round(w * 0.42)}px">${esc(ini)}</b></span>`;
   }
 
   function lacoTema(estilo, w) {
@@ -507,7 +515,7 @@
     return {
       estilo, nicho, mes: m, ano, nome: nomes[nicho] || 'Marina Duarte', profissao: n.profissao,
       whatsapp: '11999999999', instagram: '', endereco: 'Rua das Flores, 120 · Centro', horario: 'Segunda a sábado, das 9h às 19h',
-      servicos: n.servicos, dias,
+      servicos: n.servicos, dias, selo: 'tf',
       pagamento: { pix: true, cartao: true, dinheiro: true, pixChave: 'agenda@exemplo.com.br', pixNome: nomes[nicho] || 'Marina Duarte', sinal: 'R$ 50,00', obs: 'O restante é pago no dia do atendimento.' },
     };
   }

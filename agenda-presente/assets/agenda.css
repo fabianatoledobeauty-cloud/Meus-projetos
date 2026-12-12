@@ -1,5 +1,5 @@
 /* ===== Agenda Presente · site da profissional ===== */
-:root { --serif: 'Cormorant Garamond', 'Times New Roman', serif; --script: 'Pinyon Script', 'Cormorant Garamond', cursive; --sans: 'Jost', system-ui, sans-serif; --display: 'Cormorant Garamond', serif; }
+:root { --serif: 'Cinzel', 'Times New Roman', serif; --script: 'Mrs Saint Delafield', 'Playfair Display', cursive; --sans: 'Montserrat', system-ui, sans-serif; --italico: 'Playfair Display', Georgia, serif; }
 * { box-sizing: border-box; }
 .ag {
   --fundo: #3a0913; --cartao: #f6eee3; --cartao2: #eee1cf; --renda: #f1e6d6; --tinta: #4a1a20; --suave: #8a6a62;
@@ -409,4 +409,83 @@
   .rom-doily { transform: translate(-50%, -42%) scale(.88); }
   .tit .l1 { font-size: 44px; } .tit-grande .l1 { font-size: 56px; }
   .atalho { font-size: 9.5px; letter-spacing: .04em; }
+}
+
+/* ===== Tipografia (Cinzel + Playfair Display + Mrs Saint Delafield + Montserrat) ===== */
+.ag { font-weight: 400; }
+.frase, .tit .sub, .ag li p, .metodo p, .aviso p, .presente p, .info-dupla p, .srv-det, .pix-chave, .especiais li { font-family: var(--italico) !important; }
+.frase, .tit .sub, .ag li p, .metodo p, .aviso p, .presente p, .info-dupla p { font-style: italic; }
+.srv-det { font-style: normal; font-size: 13.5px; }
+.ag .srv-linha h4 { font-family: var(--italico); text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 18px; }
+.texto { font-size: 14.5px; font-weight: 300; }
+.tit .l1 { font-size: 62px; line-height: .95; padding-top: 4px; }
+.tit-grande .l1 { font-family: var(--italico); font-weight: 400; font-size: 62px; }
+.tit.tit-grande .l2 { font-size: 66px; line-height: 1; }
+.final .tit.tit-grande .l2 { font-size: 42px; }
+.tit .l2 { font-size: 22px; font-weight: 500; letter-spacing: .12em; }
+.capa-t1 { font-weight: 500; letter-spacing: .12em; }
+.capa-t2 { font-size: clamp(60px, 22vw, 92px); line-height: .8; margin-top: 6px; }
+.ag h4 { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; }
+.atalho { font-size: 9.5px; letter-spacing: .06em; }
+.btn-ag, .b-pedir, .b-indice { font-family: var(--serif) !important; font-size: 12.5px !important; }
+
+/* ===================== CLÁSSICO COM FOTOS ===================== */
+.ag.tema-classico { background: #22030a url(/assets/foto/veludo-fundo.webp) center top / 100% auto repeat-y; }
+.tema-classico .cartao.renda { border-width: 38px; }
+.tema-classico .topo { background: url(/assets/foto/papel.webp) center / cover; }
+.foto-veludo { background: #3a0612 url(/assets/foto/veludo-marsala.webp) center / cover; }
+.foto-veludo::after { display: none; }
+.capa-luzes { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; opacity: .55; }
+.abeto { position: absolute; width: 78%; pointer-events: none; z-index: 1; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .6)) saturate(.9) brightness(.85); }
+.abeto.a1 { top: -7%; right: -36%; transform: rotate(205deg); }
+.abeto.a2 { bottom: -1%; left: -38%; transform: rotate(-28deg); z-index: 5; }
+.tema-classico .envelope { left: 6%; right: 6%; top: 6%; bottom: 8%; }
+.tema-classico .envelope::before { background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .55)), url(/assets/foto/veludo-marsala.webp) center / 520px; box-shadow: 0 34px 60px rgba(0, 0, 0, .6); }
+.tema-classico .env-carta {
+  left: 7%; right: 7%; height: 68%; padding: 0; background: url(/assets/foto/papel.webp) center / cover;
+  border: 30px solid transparent; border-image: url(/assets/foto/renda-lenco.webp) 165 round; background-clip: padding-box;
+  box-shadow: none; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .55));
+}
+.tema-classico .env-carta::after { display: none; }
+.env-miolo { position: absolute; inset: 6px; display: flex; align-items: center; justify-content: center; padding: 14px;
+  background: radial-gradient(90% 70% at 50% 25%, rgba(140, 32, 52, .35), transparent 70%), url(/assets/foto/veludo-marsala.webp) center / 700px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .55); color: #f6ead6; }
+.env-miolo::after { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(232, 207, 152, .6); pointer-events: none; }
+.env-miolo .capa-t1 { color: #f6ead6; font-size: clamp(26px, 9.6vw, 40px); }
+.env-miolo .capa-t2 { color: #e9cf95; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.env-miolo .capa-tags { font-size: clamp(7.5px, 2.2vw, 9.5px); letter-spacing: .14em; color: #e9cf95; }
+.env-miolo .capa-orn, .env-miolo .divisor { color: #e9cf95; }
+.tema-classico .env-aba i { background-size: 520px !important; }
+.tema-classico .env-aba.esq i { background: linear-gradient(100deg, rgba(255, 255, 255, .07), rgba(0, 0, 0, .22) 55%, rgba(0, 0, 0, .45)), url(/assets/foto/veludo-marsala.webp) 20% 40% / 520px; }
+.tema-classico .env-aba.dir i { background: linear-gradient(260deg, rgba(255, 255, 255, .07), rgba(0, 0, 0, .22) 55%, rgba(0, 0, 0, .45)), url(/assets/foto/veludo-marsala.webp) 70% 60% / 520px; }
+.tema-classico .env-aba.baixo i { background: radial-gradient(80% 60% at 50% 35%, rgba(255, 170, 180, .12), transparent 60%), linear-gradient(180deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .35)), url(/assets/foto/veludo-marsala.webp) 50% 80% / 520px; }
+.tema-classico .env-fita { height: 40px; top: 61%; background: url(/assets/foto/fita-cetim.webp) center / auto 100% repeat-x; box-shadow: 0 10px 16px rgba(0, 0, 0, .5); }
+.tema-classico .env-fita::before, .tema-classico .env-fita::after { display: none; }
+.tema-classico .env-selo { top: calc(61% + 20px); }
+.selo-foto { display: block; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .55)); }
+.selo-ini { position: relative; display: grid; place-items: center; }
+.selo-ini img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.selo-ini b { position: relative; font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1; color: rgba(92, 62, 22, .78);
+  text-shadow: 1px 1.5px 0 rgba(255, 244, 210, .55), -1px -1px 1px rgba(50, 30, 6, .55); }
+.selo-ini.selo-marsala b { color: rgba(50, 4, 14, .75); text-shadow: 1px 1.5px 0 rgba(255, 190, 200, .35), -1px -1px 1px rgba(20, 0, 4, .6); }
+
+.tema-classico .sec { padding: 40px 18px; }
+.tema-classico .cartao { background: url(/assets/foto/papel.webp) center / cover; border-radius: 1px; box-shadow: 0 18px 34px rgba(0, 0, 0, .5); outline: 1px solid rgba(180, 138, 79, .55); outline-offset: -12px; }
+.tema-classico .cartao::before { display: none; }
+.tema-classico .cartao.renda { border: 30px solid transparent; border-image: url(/assets/foto/renda-lenco.webp) 165 round; background-clip: padding-box; box-shadow: inset 0 0 0 1px rgba(180, 138, 79, .5); outline: 0;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); padding: 54px 16px 30px; }
+.tema-classico .cartao.renda::after { display: none; }
+.cartao-selo { position: absolute; left: 50%; top: -62px; transform: translateX(-50%); z-index: 3; }
+.tema-classico .final-selo { margin-top: 14px; }
+.tema-classico .regras li, .tema-classico .metodo, .tema-classico .cal, .tema-classico .presente { background: rgba(255, 252, 245, .45); }
+.tema-classico .rodape { color: rgba(246, 234, 214, .65); }
+.tema-classico .barra { background: rgba(246, 236, 220, .94) url(/assets/foto/papel.webp) center / cover; }
+.tema-classico .folha { background: #f3e9da url(/assets/foto/papel.webp) center / cover; }
+@media (max-width: 380px) {
+  .tema-classico .env-carta { border-width: 20px; left: 5%; right: 5%; }
+  .env-miolo { inset: 3px; padding: 10px; }
+  .env-miolo .capa-t2 { font-size: clamp(54px, 21vw, 80px); }
+  .tema-classico .cartao.renda { border-width: 26px; }
+  .b-pedir { font-size: 11.5px !important; letter-spacing: .08em; }
+  .b-indice { padding: 0 12px; font-size: 11px !important; }
 }

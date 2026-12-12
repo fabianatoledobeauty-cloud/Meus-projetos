@@ -1,5 +1,5 @@
-:root { --bg: #f7f1e8; --bg2: #efe5d6; --card: #fffdf9; --ink: #2b1a1d; --muted: #6f5f5a; --wine: #6e1424; --wine2: #8f2234; --wine3: #3a0913; --gold: #b48a4f; --gold2: #e8cf98; --line: #e6d9c6;
-  --serif: 'Cormorant Garamond', serif; --sans: 'Jost', system-ui, sans-serif; --script: 'Pinyon Script', cursive; }
+:root { --bg: #f7f1e8; --bg2: #efe5d6; --card: #fffdf9; --ink: #2b1a1d; --muted: #6f5f5a; --wine: #5a0a17; --wine2: #7a1527; --wine3: #2a0309; --gold: #b48a4f; --gold2: #e8cf98; --line: #e6d9c6;
+  --serif: 'Playfair Display', Georgia, serif; --caps: 'Cinzel', serif; --sans: 'Montserrat', system-ui, sans-serif; --script: 'Mrs Saint Delafield', cursive; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; -webkit-font-smoothing: antialiased; line-height: 1.5; }
@@ -194,3 +194,52 @@ h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; margin-bottom: 16px
   .modal-x { right: 0; top: -54px; }
   .faq summary { font-size: 20px; }
 }
+
+/* ===== Identidade F.Tolledo com fotos ===== */
+body { background: #f5ecdf url(/assets/foto/papel.webp) center / 900px; font-weight: 400; }
+h1, h2 { font-weight: 500; }
+.kicker, .ctrl-rot, .topo-assin, .selo-topo, .garantia-selo span { font-family: var(--caps); letter-spacing: .18em; }
+.hero-wrap { position: relative; overflow: hidden; background: #2a0309 url(/assets/foto/veludo-marsala.webp) center / cover; color: #f6ead6; }
+.hero-luzes { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; opacity: .35; pointer-events: none; }
+.hero-abeto { position: absolute; width: 520px; right: -170px; top: -120px; transform: rotate(200deg); opacity: .9; pointer-events: none; filter: drop-shadow(0 16px 16px rgba(0,0,0,.5)) brightness(.8); }
+.hero-wrap .topo, .hero-wrap .hero { position: relative; z-index: 1; }
+.hero-wrap .marca img { height: 58px; width: auto; }
+.hero-wrap .topo-assin { color: #e9cf95; }
+.hero-wrap h1 { color: #f6ead6; } .hero-wrap h1 em { color: #e9cf95; }
+.hero-wrap .kicker { color: #e9cf95; } .hero-wrap .pino { background: #e9cf95; box-shadow: 0 0 0 4px rgba(233,207,149,.2); }
+.hero-wrap .lead, .hero-wrap .preco-nota, .hero-wrap .seguro, .hero-wrap .experimente, .hero-wrap .ctrl-rot { color: rgba(246,234,214,.78); }
+.hero-wrap .experimente b { color: #fff; }
+.hero-wrap .preco-hero .de { color: rgba(246,234,214,.7); }
+.hero-wrap .preco-hero b { color: #e9cf95; }
+.hero-wrap .cta, .final .cta { background: linear-gradient(100deg, #a9813f, #f1d998 45%, #c39a52 80%, #e8cf8c); color: #2a0309; font-weight: 600; box-shadow: 0 16px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.5); }
+.hero-wrap .chip { background: rgba(255,255,255,.06); border-color: rgba(233,207,149,.35); color: #f6ead6; }
+.hero-wrap .chip .ic { color: #e9cf95; }
+.hero-wrap .chip.on { background: #e9cf95; color: #2a0309; border-color: #e9cf95; } .hero-wrap .chip.on .ic { color: #5a0a17; }
+.veludo-blob { display: none; }
+.sec.claro { background: rgba(255,250,242,.55); }
+.sec.veludo { background: #2a0309 url(/assets/foto/veludo-marsala.webp) center / cover; }
+.sec.veludo::before { content: ''; position: absolute; inset: 0; background: url(/assets/foto/luzes.webp) center / cover; mix-blend-mode: screen; opacity: .18; pointer-events: none; max-width: none; }
+.card, .recado-card, .area, .chip, .itens > div { background-color: rgba(255,252,246,.7); }
+.card h3, .passos h3, .est figcaption b { font-family: var(--serif); font-weight: 500; }
+.card-ic { background: linear-gradient(160deg, #f4e6d0, #e6cfa8); }
+.passos span { font-family: var(--caps); }
+.recado-card { background: url(/assets/foto/papel.webp) center / cover; border: 34px solid transparent; border-image: url(/assets/foto/renda-lenco.webp) 165 round; background-clip: padding-box; box-shadow: none; filter: drop-shadow(0 24px 30px rgba(42,3,9,.25)); border-radius: 0; }
+.recado-card::before { display: none; }
+.recado-card p { font-family: var(--serif); font-size: 20px; }
+.assina { display: flex; flex-direction: column; align-items: flex-start; }
+.assina img { margin-bottom: 8px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.oferta { background: url(/assets/foto/papel.webp) center / cover; border: 34px solid transparent; border-image: url(/assets/foto/renda-lenco.webp) 165 round; background-clip: padding-box; outline: 0; box-shadow: inset 0 0 0 1px rgba(180,138,79,.5); filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); border-radius: 0; padding-top: 60px; }
+.oferta-selo { position: absolute; top: -78px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 8px 10px rgba(0,0,0,.5)); }
+.oferta-preco { font-family: var(--caps); font-weight: 500; font-size: 70px; }
+.garantia-selo { background: none; box-shadow: none; position: relative; width: 170px; height: 170px; }
+.garantia-selo img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)); }
+.garantia-selo b, .garantia-selo span { position: relative; color: rgba(92,62,22,.82); text-shadow: 1px 1.5px 0 rgba(255,244,210,.55), -1px -1px 1px rgba(50,30,6,.5); }
+.garantia-selo b { font-family: var(--caps); font-size: 58px; }
+.faq summary { font-family: var(--serif); font-weight: 500; font-size: 21px; }
+.preco-hero b, .barra-cta b, .final-preco b { font-family: var(--caps); font-weight: 500; }
+.script { font-size: 64px !important; }
+.script.grande { font-size: clamp(60px, 9vw, 96px) !important; }
+.marca span { font-family: var(--serif); }
+@media (max-width: 600px) { .hero-abeto { width: 360px; right: -150px; top: -90px; } .recado-card, .oferta { border-width: 26px; } }
+.hero > * { min-width: 0; }
+@media (max-width: 980px) { .hero { grid-template-columns: minmax(0, 1fr); } }

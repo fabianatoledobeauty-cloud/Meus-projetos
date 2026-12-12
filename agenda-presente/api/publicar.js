@@ -72,7 +72,7 @@ export default async function handler(req, res) {
 // Mantém só campos de dados (nada de HTML ou chaves estranhas no topo).
 function limpar(d) {
   const permitidos = ['v', 'estilo', 'nome', 'profissao', 'nicho', 'mes', 'ano', 'whatsapp', 'instagram',
-    'endereco', 'horario', 'servicos', 'dias', 'pagamento', 'regras', 'presente', 'ocultas', 'textos', 'fotos', 'logo'];
+    'endereco', 'horario', 'servicos', 'dias', 'pagamento', 'regras', 'presente', 'ocultas', 'textos', 'fotos', 'logo', 'selo'];
   const out = {};
   for (const k of permitidos) if (k in d) out[k] = d[k];
   return out;
