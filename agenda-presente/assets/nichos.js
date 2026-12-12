@@ -65,8 +65,8 @@ window.NICHOS = {
 };
 
 window.ESTILOS = {
-  classico:    { rotulo: 'Clássico',    descricao: 'Veludo vinho, renda e selo de cera dourado.' },
-  romantico:   { rotulo: 'Romântico',   descricao: 'Rosé, laço de cetim e renda delicada.' },
-  minimalista: { rotulo: 'Minimalista', descricao: 'Papel marfim, linhas finas e muito respiro.' },
-  fashion:     { rotulo: 'Fashion',     descricao: 'Preto editorial com dourado metálico.' },
+  classico:    { rotulo: 'Clássico',    descricao: 'Laços de veludo vinho, pinheiro e dourado.' },
+  romantico:   { rotulo: 'Romântico',   descricao: 'Envelope de veludo, renda e selo de cera.' },
+  minimalista: { rotulo: 'Minimalista', descricao: 'Champanhe, cetim e papel algodão.' },
+  fashion:     { rotulo: 'Fashion',     descricao: 'Rosê, cetim e bolas rose gold.' },
 };

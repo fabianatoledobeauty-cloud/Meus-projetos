@@ -74,8 +74,11 @@
     const cfgCapa = (window.PRODUTO && window.PRODUTO.capas && window.PRODUTO.capas[d.estilo]) || '';
     const fotoCapa = d.fotos.capa || cfgCapa;
 
+    const cenas = d.estilo !== 'romantico';
+    const estudio = `<p class="estudio">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : `<b>${esc(d.nome)}</b><small>${esc(d.profissao)}</small>`}</p>`;
     const titulo = (k, l1, l2, opts = {}) => `
       <header class="tit ${opts.cls || ''}">
+        ${cenas ? estudio : ''}
         ${opts.kicker ? T(k + '.kicker', opts.kicker, 'p', 'kicker') : ''}
         <h2>${T(k + '.t1', l1, 'span', 'l1')}${T(k + '.t2', l2, 'span', 'l2')}</h2>
         ${opts.sub ? T(k + '.sub', opts.sub, 'p', 'sub') : ''}
@@ -91,7 +94,7 @@
         ${A.divisor('capa-div')}
         ${T('capa.tags', 'Beleza · Cuidado · Exclusividade', 'p', 'capa-tags')}
       </div>`;
-    if (d.estilo === 'classico') {
+    if (d.estilo === 'romantico') {
       capa = `
         <div class="capa-fundo foto-veludo">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}<img class="capa-luzes" src="${FOTO}luzes.webp" alt=""></div>
         ${natal ? `<img class="abeto a1" src="${FOTO}abeto.webp" alt=""><img class="abeto a2" src="${FOTO}abeto.webp" alt="">` : ''}
@@ -101,36 +104,18 @@
           <div class="env-fita"></div>
           <div class="env-selo">${seloFoto(d, 112)}</div>
         </div>`;
-    } else if (d.estilo === 'romantico') {
-      capa = `
-        <div class="capa-fundo cetim">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}${A.luzes({ n: 18, seed: 9, cor: '#ffe3e8' })}</div>
-        <div class="rom-perolas">${A.perolas({ n: 15, w: 340 })}</div>
-        <div class="rom-doily">${A.doily({ w: 340 })}<div class="rom-miolo">${capaTexto}</div></div>
-        <div class="rom-laco">${A.laco({ cor: '#c27a86', claro: '#efc3c9', escuro: '#8e4552', w: 230 })}</div>`;
-    } else if (d.estilo === 'minimalista') {
-      capa = `
-        <div class="capa-fundo papel">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}</div>
-        <div class="min-moldura">
-          <div class="min-ramo">${A.raminho({ w: 96 })}</div>
-          ${T('capa.t1', 'Agenda', 'p', 'capa-t1')}
-          ${T('capa.t2', mesNome, 'p', 'capa-t2')}
-          <div class="min-linha"></div>
-          ${C('nome', d.nome, 'p', 'min-nome')}
-          ${C('profissao', d.profissao, 'p', 'min-prof')}
-          ${T('capa.tags', 'Beleza · Cuidado · Exclusividade', 'p', 'capa-tags')}
-          <p class="min-ano">${d.ano}</p>
-        </div>`;
     } else {
       capa = `
-        <div class="capa-fundo preto">${A.luzes({ n: 14, seed: 2 })}</div>
-        <div class="fa-arco">${fotoCapa ? `<img src="${esc(fotoCapa)}" alt="">` : `<div class="fa-arte">${A.laco({ cor: '#9b7a3e', claro: '#f3dc9c', escuro: '#5a421b', w: 210 })}</div>`}</div>
-        <div class="fa-vert">${esc(d.nome)} · ${esc(d.profissao)}</div>
-        <div class="fa-texto">
+        <div class="capa-fundo cena-capa">${fotoCapa ? `<img class="capa-foto" src="${esc(fotoCapa)}" alt="">` : ''}</div>
+        <div class="capa-folha">
+          ${estudio}
           ${T('capa.t1', 'Agenda', 'p', 'capa-t1')}
-          ${T('capa.t2', mesNome, 'p', 'capa-t2 foil')}
+          <p class="capa-de">de</p>
+          ${T('capa.t2', mesNome, 'p', 'capa-t2')}
+          ${A.divisor('capa-div')}
           ${T('capa.tags', 'Beleza · Cuidado · Exclusividade', 'p', 'capa-tags')}
-        </div>
-        <div class="fa-ano foil">${d.ano}</div>`;
+          <div class="capa-selo">${seloFoto(d, 74, SELO_COR[d.estilo])}</div>
+        </div>`;
     }
 
     // Índice da boas-vindas
@@ -194,10 +179,15 @@
       ['Aguarde a confirmação', 'Eu confirmo o seu horário pelo WhatsApp e envio o Pix do sinal.'],
     ];
 
-    const sec = (idSec, html, cls = '') => visivel(idSec) ? `<section id="${idSec}" class="sec ${cls}" data-secao="${idSec}">${html}</section>` : '';
+    let nCena = 0;
+    const sec = (idSec, html, cls = '') => {
+      if (!visivel(idSec)) return '';
+      const cena = idSec === 'obrigada' ? 'cena-fim' : (nCena++ % 2 ? 'cena-b' : 'cena-a');
+      return `<section id="${idSec}" class="sec ${cena} ${cls}" data-secao="${idSec}">${html}</section>`;
+    };
 
     return `
-      <div class="ag tema-${d.estilo}${natal ? ' natal' : ''}${edit ? ' editando' : ''}">
+      <div class="ag ${CLASSE[d.estilo]}${natal ? ' natal' : ''}${edit ? ' editando' : ''}">
         <div class="topo">
           <div class="topo-marca">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : `<b>${esc(d.nome)}</b><small>${esc(d.profissao)}</small>`}</div>
           <span class="topo-orn">✦</span>
@@ -207,7 +197,7 @@
 
         ${sec('boas-vindas', `
           <div class="cartao renda">
-            ${d.estilo === 'classico' ? `<div class="cartao-selo">${seloFoto(d, 92)}</div>` : (natal && d.estilo !== 'minimalista' ? `<div class="cartao-laco">${lacoTema(d.estilo, 150)}</div>` : '')}
+            ${`<div class="cartao-selo">${seloFoto(d, 92, SELO_COR[d.estilo])}</div>`}
             ${assinatura}
             ${titulo('bv', 'Boas', 'vindas', { cls: 'tit-grande' })}
             ${T('bv.sub', 'Que alegria ter você aqui!', 'p', 'frase')}
@@ -300,7 +290,7 @@
             </div>
             ${T('fim.ate', 'Até o nosso próximo encontro!', 'p', 'frase')}
             ${assinatura}
-            <div class="final-selo">${d.estilo === 'classico' ? seloFoto(d, 96) : A.selo({ emblema: natal ? 'arvore' : 'letra', letra: inicial, w: 76, ouro: d.estilo !== 'romantico' })}</div>
+            <div class="final-selo">${seloFoto(d, 96, SELO_COR[d.estilo])}</div>
           </div>`)}
 
         <footer class="rodape">
@@ -317,6 +307,9 @@
   }
 
   const FOTO = '/assets/foto/';
+  // romântico usa o visual de renda/envelope (classe tema-classico); os outros usam cenas fotográficas
+  const CLASSE = { romantico: 'tema-classico', classico: 'cenas tema-veludo', minimalista: 'cenas tema-champanhe', fashion: 'cenas tema-rose' };
+  const SELO_COR = { romantico: 'ouro', classico: 'ouro', minimalista: 'champanhe', fashion: 'rose' };
   function seloFoto(d, w, cor = 'ouro') {
     if (d.selo === 'tf') return `<img class="selo-foto" src="${FOTO}selo-${cor}.webp" width="${w}" height="${w}" alt="">`;
     const ini = (d.nome.trim()[0] || 'A').toUpperCase();

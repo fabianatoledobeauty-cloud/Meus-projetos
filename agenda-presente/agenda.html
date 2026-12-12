@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/agenda.css">
-  <style>html,body{margin:0;background:#1a0509}body.tema-minimalista{background:#f1ebe2}body.tema-fashion{background:#0e0c0b}body.tema-romantico{background:#e3b5b2}</style>
+  <style>html,body{margin:0;background:#1a0509}body.estilo-minimalista{background:#e9dcc8}body.estilo-fashion{background:#d9aea6}body.estilo-classico{background:#2a050b}</style>
 </head>
 <body>
   <div id="app"></div>
@@ -27,7 +27,7 @@
     const aplicar = (dados, modo, extra) => {
       const y = window.scrollY;
       const d = AGENDA.render(app, dados, Object.assign({ modo }, extra || {}));
-      document.body.className = 'tema-' + d.estilo;
+      document.body.className = 'estilo-' + d.estilo;
       document.querySelector('meta[name=theme-color]').content = cores[d.estilo];
       window.scrollTo(0, y);
       return d;

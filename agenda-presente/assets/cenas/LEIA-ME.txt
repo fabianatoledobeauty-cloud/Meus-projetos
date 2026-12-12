@@ -1,0 +1,7 @@
+Cenas de fundo dos estilos Clássico (veludo), Minimalista (champanhe) e Fashion (rose).
+Cada pasta tem 4 imagens verticais (9:16, ideal 900x1600 ou maior, formato .webp):
+  capa.webp  -> capa do site (o papel com "Agenda de Dezembro" fica no centro)
+  a.webp     -> seções ímpares (o papel fica à direita; deixe os enfeites à esquerda e no topo)
+  b.webp     -> seções pares (o papel fica à esquerda; deixe os enfeites à direita e embaixo)
+  fim.webp   -> seção "Obrigada" (papel no centro, enfeites nos cantos)
+Para trocar, substitua o arquivo mantendo o mesmo nome. As atuais são provisórias.
