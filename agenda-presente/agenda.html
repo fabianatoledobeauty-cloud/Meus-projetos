@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3a0913">
+  <title>Agenda</title>
+  <meta name="description" content="Veja os dias livres, os serviços e os valores e peça o seu horário pelo WhatsApp.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/agenda.css">
+  <style>html,body{margin:0;background:#1a0509}body.tema-minimalista{background:#f1ebe2}body.tema-fashion{background:#0e0c0b}body.tema-romantico{background:#e3b5b2}</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/nichos.js"></script>
+  <script src="/assets/art.js"></script>
+  <script src="/assets/agenda.js"></script>
+  <script>
+  (async function () {
+    const app = document.getElementById('app');
+    const q = new URLSearchParams(location.search);
+    const cores = { classico: '#3a0913', romantico: '#ecc8c5', minimalista: '#f1ebe2', fashion: '#0e0c0b' };
+    const aplicar = (dados, modo, extra) => {
+      const y = window.scrollY;
+      const d = AGENDA.render(app, dados, Object.assign({ modo }, extra || {}));
+      document.body.className = 'tema-' + d.estilo;
+      document.querySelector('meta[name=theme-color]').content = cores[d.estilo];
+      window.scrollTo(0, y);
+      return d;
+    };
+    const estado = (titulo, texto) => {
+      app.innerHTML = `<div class="estado"><div><h1>${titulo}</h1><p>${texto}</p><p style="font-size:14px"><a href="/">Conheça a ${PRODUTO.nome}</a></p></div></div>`;
+    };
+
+    // 1) Pré-visualização dentro do montador (recebe os dados por mensagem)
+    if (q.get('preview')) {
+      let dados = null;
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || !e.data) return;
+        if (e.data.tipo === 'dados') {
+          dados = e.data.dados;
+          aplicar(dados, 'editar', {
+            aoEditar: (k, v) => parent.postMessage({ tipo: 'edit', k, v }, location.origin),
+          });
+          if (e.data.irPara) { const el = document.getElementById(e.data.irPara); el && el.scrollIntoView({ behavior: 'smooth' }); }
+        }
+      });
+      parent.postMessage({ tipo: 'pronto' }, location.origin);
+      return;
+    }
+
+    // 2) Demonstração (página de vendas)
+    if (q.get('demo')) {
+      const dados = AGENDA.demo(q.get('estilo') || 'classico', q.get('nicho') || 'cilios');
+      aplicar(dados, 'demo');
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || !e.data || e.data.tipo !== 'demo') return;
+        window.scrollTo(0, 0);
+        aplicar(AGENDA.demo(e.data.estilo, e.data.nicho), 'demo');
+      });
+      return;
+    }
+
+    // 3) Link sem servidor: dados compactados no próprio endereço (#d=...)
+    if (location.hash.startsWith('#d=')) {
+      try {
+        const b64 = location.hash.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+        const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+        const txt = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+        const d = aplicar(JSON.parse(txt), 'publico');
+        document.title = `Agenda de ${AGENDA.MESES[d.mes]} · ${d.nome}`;
+      } catch { estado('Ops', 'Este link está incompleto. Peça o link de novo para a profissional.'); }
+      return;
+    }
+
+    // 4) Site publicado: /agenda/<endereco>
+    const slug = (location.pathname.split('/agenda/')[1] || q.get('s') || '').replace(/\/$/, '');
+    if (!slug) return estado('Agenda', 'Nenhuma agenda foi informada neste link.');
+    app.innerHTML = '<div class="estado"><div><h1>Agenda</h1><p>Carregando…</p></div></div>';
+    try {
+      const r = await fetch(`/api/site?slug=${encodeURIComponent(slug)}`);
+      if (r.status === 404) return estado('Hmm…', 'Não encontramos esta agenda. Confira se o endereço está certo.');
+      const site = await r.json();
+      if (site.expirado) return estado('Até breve', 'Esta agenda já foi encerrada. Chame a profissional no WhatsApp para saber das próximas datas.');
+      const d = aplicar(site.dados, 'publico');
+      document.title = `Agenda de ${AGENDA.MESES[d.mes]} · ${d.nome}`;
+      if (!sessionStorage.getItem('v:' + slug)) {
+        sessionStorage.setItem('v:' + slug, '1');
+        fetch(`/api/visita?slug=${encodeURIComponent(slug)}`, { method: 'POST', keepalive: true }).then((r) => r.text()).catch(() => {});
+      }
+    } catch { estado('Ops', 'Não foi possível carregar agora. Tente de novo em instantes.'); }
+  })();
+  </script>
+</body>
+</html>

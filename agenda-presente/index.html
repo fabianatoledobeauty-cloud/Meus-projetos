@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>Agenda Presente · Sua agenda de fim de ano num site com o seu nome</title>
+  <meta name="description" content="Monte pelo celular um site elegante com a sua agenda: a cliente vê os dias livres, escolhe o serviço com o valor, copia o seu Pix e te chama no WhatsApp com o pedido pronto.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agenda Presente · sua agenda num site com o seu nome">
+  <meta property="og:description" content="A cliente vê os dias livres, escolhe o serviço e pede o horário no seu WhatsApp, com a mensagem pronta.">
+  <meta property="og:image" content="/assets/og.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/lp.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="#" class="marca"><img src="/assets/favicon.svg" alt="" width="30" height="30"><span>Agenda <i>Presente</i></span></a>
+    <span class="topo-assin">por F.Tolledo Academy</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker"><span class="pino"></span>Para profissionais da beleza</p>
+      <h1>Dezembro não vai te faltar cliente. <em>Vai te faltar tempo para responder.</em></h1>
+      <p class="lead">Monte pelo celular, em poucos minutos, um site elegante com a sua agenda. A cliente vê os dias livres, escolhe o serviço já sabendo o valor, copia o seu Pix e te chama no WhatsApp com o pedido escrito.</p>
+      <div class="preco-hero"><span class="de">de <s data-preco-de></s> por</span><b data-preco></b></div>
+      <p class="preco-nota"><span data-meses></span> no ar · pagamento único · sem mensalidade</p>
+      <a class="cta" data-checkout href="#">Quero a minha Agenda Presente</a>
+      <p class="seguro">Garantia de <span data-garantia></span> dias · acesso na hora pelo e-mail da compra</p>
+    </div>
+    <div class="hero-demo">
+      <div class="veludo-blob"></div>
+      <div class="celular"><div class="ilha"></div><div class="tela"><iframe id="demo" src="/agenda.html?demo=1&estilo=classico&nicho=cilios" title="Demonstração da agenda"></iframe></div></div>
+      <div class="controles">
+        <p class="ctrl-rot">Estilo</p>
+        <div class="chips" id="chipsEstilo"></div>
+        <p class="ctrl-rot">Sua área</p>
+        <div class="chips rolar" id="chipsNicho"></div>
+        <p class="experimente"><b>Experimente:</b> role o site, toque num dia livre e em <i>Pedir meu horário</i>. É exatamente o que a sua cliente vê.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOR -->
+  <section class="sec claro">
+    <div class="dupla">
+      <div>
+        <p class="kicker">POV: 21h, última cliente atendida</p>
+        <h2>Você abre o WhatsApp e encontra o mesmo dezembro de sempre.</h2>
+        <p class="texto">As mesmas perguntas, de clientes diferentes, o dia inteiro. Enquanto você está com a pinça na mão, elas esperam. E quem espera demais marca com outra.</p>
+        <p class="texto destaque">Não é falta de cliente. É dinheiro ficando na mesa por falta de um lugar onde ela encontre tudo sozinha.</p>
+      </div>
+      <div class="chat">
+        <div class="chat-topo"><span class="avatar"></span><div><b>Clientes</b><small>12 conversas não lidas</small></div></div>
+        <div class="bolha" style="--d:0s">Oi, sumida! Ainda tem horário dia 23? <time>09:04</time></div>
+        <div class="bolha" style="--d:.15s">Quanto tá a manutenção? <time>09:11</time></div>
+        <div class="bolha" style="--d:.3s">Você atende no sábado antes do Natal? <time>09:26</time></div>
+        <div class="bolha" style="--d:.45s">Me passa a chave Pix pra eu garantir 🙏 <time>09:40</time></div>
+        <div class="bolha" style="--d:.6s">Moça?? <time>10:02</time></div>
+        <div class="bolha minha" style="--d:.8s">Oi, flor! Está tudo aqui: dias livres, valores e Pix 💛<br><u>agenda/seu-nome</u> <time>10:03 ✓✓</time></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE A CLIENTE FAZ -->
+  <section class="sec">
+    <p class="kicker centro">O que a sua cliente faz no site</p>
+    <h2 class="centro">Ela resolve sozinha o que hoje te pergunta.</h2>
+    <div class="cards4">
+      <article class="card"><span class="card-ic" data-ic="calendario"></span><h3>Vê os dias livres</h3><p>Dezembro inteiro num calendário: livre, poucas vagas, esgotado e horário especial nas vésperas de Natal e Ano-Novo.</p></article>
+      <article class="card"><span class="card-ic" data-ic="brilho"></span><h3>Escolhe sabendo o valor</h3><p>Seus serviços com preço, duração e descrição, separados por grupo. Ninguém mais pergunta “quanto tá?”.</p></article>
+      <article class="card"><span class="card-ic" data-ic="whatsapp"></span><h3>Pede pelo seu WhatsApp</h3><p>Ela marca o dia, os serviços e o período. A mensagem chega pronta, com nome e total. Você só confirma.</p></article>
+      <article class="card"><span class="card-ic" data-ic="pix"></span><h3>Copia o seu Pix</h3><p>Formas de pagamento e a chave Pix com botão de copiar, para o sinal cair antes de você terminar o atendimento.</p></article>
+    </div>
+  </section>
+
+  <!-- COMO MONTA -->
+  <section class="sec veludo">
+    <p class="kicker centro">Como você monta</p>
+    <h2 class="centro">Sem Canva, sem programar. Só o seu celular.</h2>
+    <p class="texto centro estreito">Você responde algumas perguntas e o site vai nascendo na tela. Quer mudar uma palavra? Toque em cima dela e escreva.</p>
+    <ol class="passos">
+      <li><span>1</span><h3>Escolha o estilo</h3><p>Clássico, Romântico, Minimalista ou Fashion. Dá para trocar depois sem perder nada.</p></li>
+      <li><span>2</span><h3>Responda as perguntas</h3><p>Nome, área, WhatsApp, serviços, dias e Pix. A área já traz serviços de exemplo para você só ajustar.</p></li>
+      <li><span>3</span><h3>Toque para personalizar</h3><p>Qualquer texto do site: toque, escreva, pronto. Esconda as partes que não usa.</p></li>
+      <li><span>4</span><h3>Publique o seu link</h3><p>Escolha o endereço e mande para as clientes. Vem com QR code e mensagens prontas para divulgar.</p></li>
+    </ol>
+  </section>
+
+  <!-- ESTILOS -->
+  <section class="sec">
+    <p class="kicker centro">Quatro estilos</p>
+    <h2 class="centro">Escolha o que tem a cara do seu estúdio.</h2>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <!-- ÁREAS -->
+  <section class="sec claro">
+    <div class="dupla">
+      <div>
+        <p class="kicker">Feito para a sua área</p>
+        <h2>Já vem com os seus serviços e os seus ícones.</h2>
+        <p class="texto">Escolha a área e o site começa com a profissão, serviços de exemplo e os ícones dela. Você troca preços, nomes e descrições e esconde o que não usa.</p>
+      </div>
+      <div class="areas" id="areas"></div>
+    </div>
+  </section>
+
+  <!-- O QUE VEM -->
+  <section class="sec">
+    <p class="kicker centro">O que vem no seu site</p>
+    <h2 class="centro">Tudo o que a cliente precisa saber antes de marcar.</h2>
+    <div class="itens">
+      <div><b>Calendário do mês</b>Cinco situações por dia e horários especiais.</div>
+      <div><b>Serviços e valores</b>Com duração, descrição e grupos.</div>
+      <div><b>Pedido pelo WhatsApp</b>Mensagem pronta, com dia, período, serviços e total.</div>
+      <div><b>Pix com botão de copiar</b>E as outras formas que você aceita.</div>
+      <div><b>Regras do atendimento</b>Atraso, sinal, remarcação. Do seu jeito.</div>
+      <div><b>Galeria do seu trabalho</b>Fotos com moldura e a sua logo no topo.</div>
+      <div><b>Guia de agendamento</b>Passo a passo para a cliente não se perder.</div>
+      <div><b>Presente de fim de ano</b>Um mimo que já puxa o agendamento de janeiro.</div>
+      <div><b>Seu endereço</b>/agenda/seu-nome, para a bio e o WhatsApp.</div>
+      <div><b>QR code</b>Para imprimir e deixar no balcão.</div>
+      <div><b>Contador de visitas</b>Você vê quantas clientes abriram o site.</div>
+      <div><b>Muda quando quiser</b>Dia esgotou? Toca, muda e o site atualiza.</div>
+    </div>
+  </section>
+
+  <!-- RECADO -->
+  <section class="sec recado">
+    <div class="recado-card">
+      <p class="script">Um recado meu</p>
+      <p>Eu vejo isso o ano inteiro com as profissionais que passam por mim: talento de sobra, cliente querendo marcar e uma agenda que vive dentro do WhatsApp, no meio de áudio, figurinha e “oi, sumida”.</p>
+      <p>Profissional completa não é só a que domina a técnica. É a que se apresenta como quem vale o que cobra. A Agenda Presente nasceu para isso: para a sua cliente sentir, antes mesmo de sentar na sua cadeira, que está marcando com alguém que leva o próprio trabalho a sério.</p>
+      <p class="assina">Fabiana Toledo<small>F.Tolledo Beauty &amp; Academy</small></p>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="sec veludo" id="oferta">
+    <div class="oferta">
+      <p class="selo-topo">Preço de lançamento</p>
+      <h2>Agenda Presente</h2>
+      <p class="oferta-de">de <s data-preco-de></s> por</p>
+      <p class="oferta-preco" data-preco></p>
+      <p class="economia">Você economiza <b data-economia></b></p>
+      <ul class="check">
+        <li>1 site no ar por <span data-meses></span>, no seu endereço</li>
+        <li>Calendário, serviços, regras e Pix do seu jeito</li>
+        <li>Pedidos chegando prontos no seu WhatsApp</li>
+        <li>4 estilos para escolher e trocar quando quiser</li>
+        <li>Link, QR code e contador de visitas</li>
+        <li>Alterações ilimitadas durante todo o período</li>
+        <li class="bonus"><b>Bônus:</b> mensagens prontas para divulgar o seu link</li>
+      </ul>
+      <a class="cta" data-checkout href="#">Quero a minha Agenda Presente</a>
+      <p class="seguro">Pagamento único no Pix ou no cartão · sem mensalidade</p>
+    </div>
+  </section>
+
+  <!-- GARANTIA -->
+  <section class="sec claro">
+    <div class="garantia">
+      <div class="garantia-selo"><b data-garantia></b><span>dias</span></div>
+      <div>
+        <h2>Garantia incondicional de <span data-garantia></span> dias.</h2>
+        <p class="texto">Montou o site e não era o que você queria? Peça o reembolso dentro do prazo, sem formulário e sem precisar explicar nada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <p class="kicker centro">Dúvidas</p>
+    <h2 class="centro">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Preciso saber mexer com site?</summary><p>Não. Você responde perguntas simples no celular, como se estivesse preenchendo uma ficha. O site aparece pronto na tela enquanto você responde.</p></details>
+      <details><summary>É mensalidade?</summary><p>Não. É um pagamento único e o seu site fica no ar por <span data-meses></span>, com alterações ilimitadas nesse período.</p></details>
+      <details><summary>O que acontece depois desse período?</summary><p>O site sai do ar e mostra uma mensagem elegante de encerramento. Se quiser montar a agenda do próximo período, é só adquirir de novo.</p></details>
+      <details><summary>A cliente marca sozinha?</summary><p>Ela escolhe o dia, os serviços e o período e envia o pedido para o seu WhatsApp com tudo escrito. Você confirma o horário, como já faz hoje, só que sem responder as mesmas perguntas.</p></details>
+      <details><summary>Como a cliente abre o site?</summary><p>Pelo link que você manda no WhatsApp, coloca na bio do Instagram ou pelo QR code no balcão. Abre em qualquer celular, sem baixar aplicativo.</p></details>
+      <details><summary>Posso mudar preço, dia ou horário depois?</summary><p>Quantas vezes quiser. Esgotou um dia? Você toca nele, muda a situação e salva. A cliente já vê atualizado.</p></details>
+      <details><summary>Serve para a minha área?</summary><p>Serve para sobrancelhas, cílios, lábios, unhas, cabelos, maquiagem, depilação, estética e qualquer outra área com atendimento marcado. Escolha “Outra área” e escreva os seus serviços.</p></details>
+      <details><summary>Como eu recebo o acesso?</summary><p>Assim que o pagamento é aprovado, você recebe o link do montador no e-mail da compra. Para publicar, use esse mesmo e-mail.</p></details>
+      <details><summary>Posso colocar fotos do meu trabalho e a minha logo?</summary><p>Pode. A logo vai para o topo, a foto de capa entra na capa e até três fotos de trabalho viram uma galeria com moldura.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem <span data-garantia></span> dias de garantia. Peça o reembolso e devolvemos 100% do valor.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="sec final veludo">
+    <p class="script grande">Deixe a agenda responder por você.</p>
+    <p class="final-preco">de <s data-preco-de></s> por <b data-preco></b></p>
+    <a class="cta" data-checkout href="#">Quero a minha Agenda Presente</a>
+    <button type="button" class="link-claro" id="verDeNovo">Ver o site no celular de novo</button>
+  </section>
+
+  <footer class="rodape">
+    <p><b>Agenda Presente</b> · um produto F.Tolledo Beauty &amp; Academy</p>
+    <p><a data-suporte href="#">Suporte pelo WhatsApp</a> · <a href="/montar">Já comprei: montar meu site</a></p>
+  </footer>
+
+  <div class="barra-cta" id="barraCta"><div><small>de <s data-preco-de></s> por</small><b data-preco></b></div><a class="cta" data-checkout href="#">Quero a minha</a></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-corpo"><button type="button" class="modal-x" data-fechar aria-label="Fechar">✕</button>
+      <div class="celular"><div class="ilha"></div><div class="tela"><iframe id="modalFrame" title="Estilo"></iframe></div></div></div>
+  </div>
+
+  <script src="/assets/config.js"></script>
+  <script src="/assets/nichos.js"></script>
+  <script src="/assets/art.js"></script>
+  <script src="/assets/lp.js"></script>
+</body>
+</html>

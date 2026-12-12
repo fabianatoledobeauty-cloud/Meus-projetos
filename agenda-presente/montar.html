@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e8">
+  <meta name="robots" content="noindex">
+  <title>Montar minha agenda · Agenda Presente</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/montar.css">
+</head>
+<body>
+  <header class="cab">
+    <a href="/" class="marca"><img src="/assets/favicon.svg" alt="" width="28" height="28"><span>Agenda <i>Presente</i></span></a>
+    <div class="cab-acoes">
+      <span class="salvo" id="salvo">Rascunho salvo</span>
+      <button type="button" class="btn-ver" id="btnVer">Ver meu site</button>
+    </div>
+  </header>
+  <nav class="etapas" id="etapas"></nav>
+  <main class="area">
+    <section class="painel" id="painel"></section>
+    <aside class="previa" id="previa">
+      <div class="previa-topo"><b>Pré-visualização</b><span>Toque nos textos do site para mudar</span><button type="button" id="fecharPrevia" aria-label="Fechar">✕</button></div>
+      <div class="celular"><div class="celular-tela"><iframe id="frame" src="/agenda.html?preview=1" title="Pré-visualização"></iframe></div></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/config.js"></script>
+  <script src="/assets/nichos.js"></script>
+  <script src="/assets/art.js"></script>
+  <script src="/assets/agenda.js"></script>
+  <script src="/assets/vendor/qrcode.js"></script>
+  <script src="/assets/montar.js"></script>
+</body>
+</html>
